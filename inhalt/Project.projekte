@@ -13,6 +13,12 @@
       "text": "Compares today's temperature with every day since 1864.",
       "link": "https://swiss-temp-dashboard.vercel.app",
       "bild": "bilder/swiss-temp.png"
+    },
+    {
+      "name": "Recipe Collector",
+      "text": "Turns a recipe link into a Bring! shopping list in one tap.",
+      "link": "https://recipe-collector-eight.vercel.app",
+      "bild": "bilder/recipe.png"
     }
   ]
 }
