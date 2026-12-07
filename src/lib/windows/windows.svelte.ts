@@ -25,6 +25,7 @@ export interface Sheet {
   key: string
   content: WindowContent
   isDocument: boolean
+  size: Size
   from?: Rect
 }
 
@@ -129,10 +130,10 @@ export class WindowManager {
     }
   }
 
-  openMobile(c: WindowContent, isDocument: boolean, from?: Rect) {
+  openMobile(c: WindowContent, isDocument: boolean, size: Size, from?: Rect) {
     const top = this.#sheets[this.#sheets.length - 1]
     if (top && contentKey(top.content) === contentKey(c)) return
-    const sheet: Sheet = { key: contentKey(c), content: c, isDocument, ...(from ? { from } : {}) }
+    const sheet: Sheet = { key: contentKey(c), content: c, isDocument, size, ...(from ? { from } : {}) }
     this.#sheets = isDocument && top && !top.isDocument ? [top, sheet] : [sheet]
   }
 

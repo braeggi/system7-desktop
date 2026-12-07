@@ -62,13 +62,11 @@ export function createActions(desk: DeskStore, windows: WindowManager, selection
 
   function open(c: WindowContent, fromEl?: Element | null) {
     const from = fromEl ? rectOf(fromEl) : undefined
-    if (viewport.compact) {
-      windows.openMobile(c, isDocument(c), from)
-      return
-    }
+    const show = (size: Size) =>
+      viewport.compact ? windows.openMobile(c, isDocument(c), size, from) : windows.open(c, size, viewport.size, from)
     const size = sizeFor(c)
-    if (size instanceof Promise) size.then((s) => windows.open(c, s, viewport.size, from))
-    else windows.open(c, size, viewport.size, from)
+    if (size instanceof Promise) size.then(show)
+    else show(size)
   }
 
   function canDrop(id: ItemId) {

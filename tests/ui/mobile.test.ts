@@ -58,4 +58,22 @@ describe('Handy-Darstellung', () => {
     sheet.querySelector('.content')!.dispatchEvent(click)
     expect(click.defaultPrevented).toBe(true)
   })
+
+  it('öffnet Fenster in Fenstergröße statt bildschirmfüllend', async () => {
+    const user = setup()
+    await user.click(screen.getByRole('button', { name: 'Projekte' }))
+    const folder = await screen.findByRole('dialog', { name: 'Projekte' })
+    expect(folder.style.width).toBe('360px')
+    expect(folder.style.height).toBe('254px')
+    expect(folder.style.left).toBe('15px')
+    expect(folder.style.top).toBe('36px')
+  })
+
+  it('schließt ein Fenster beim Tippen daneben', async () => {
+    const user = setup()
+    await user.click(screen.getByRole('button', { name: 'Über mich' }))
+    await screen.findByRole('dialog', { name: 'Über mich' })
+    await user.click(document.querySelector('.dim')!)
+    expect(screen.queryByRole('dialog', { name: 'Über mich' })).not.toBeInTheDocument()
+  })
 })

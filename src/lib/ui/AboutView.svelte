@@ -53,6 +53,7 @@
 
 <style>
   .about {
+    container-type: inline-size;
     padding: 12px 14px 16px;
     font-family: var(--font-ui);
     font-size: 12px;
@@ -88,6 +89,7 @@
   .totals div {
     display: flex;
     gap: 8px;
+    white-space: nowrap;
   }
   dd {
     margin: 0;
@@ -128,5 +130,14 @@
     display: block;
     height: 100%;
     background: var(--dither-50);
+  }
+  @container (max-width: 400px) {
+    .totals {
+      grid-template-columns: auto;
+      justify-content: start;
+    }
+    .apps li {
+      grid-template-columns: 16px minmax(0, 1fr) 48px 72px;
+    }
   }
 </style>

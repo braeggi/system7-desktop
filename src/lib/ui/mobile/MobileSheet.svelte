@@ -1,18 +1,24 @@
 <script lang="ts">
+  import { viewport } from '../../viewport.svelte'
   import type { Sheet } from '../../windows/windows.svelte'
   import { getDeskContext } from '../actions'
   import { titleOf } from '../title'
   import TrafficLights from '../TrafficLights.svelte'
   import WindowContent from '../WindowContent.svelte'
   import { zoom } from '../zoom'
+  import { sheetRect } from './sheetRect'
 
   let { sheet, level }: { sheet: Sheet; level: number } = $props()
 
   const { desk, windows } = getDeskContext()
   const SWIPE_CLOSE = 80
+  const PEEK_WHILE_LOWERED = 40
 
   let lowered = $state(false)
   let pull = $state(0)
+
+  const rect = $derived(sheetRect(sheet.size, viewport.size, level))
+  const offset = $derived(lowered ? viewport.size.h - rect.y - PEEK_WHILE_LOWERED : pull)
 
   function startSwipe(e: PointerEvent) {
     if ((e.target as Element).closest('.lights')) return
@@ -42,7 +48,12 @@
   aria-label={titleOf(sheet.content, desk.catalog)}
   tabindex="-1"
   data-drop="none"
-  style="z-index:{200 + level * 2};{pull > 0 ? `transform:translateY(${pull}px)` : ''}"
+  style:z-index={200 + level * 2}
+  style:left="{rect.x}px"
+  style:top="{rect.y}px"
+  style:width="{rect.w}px"
+  style:height="{rect.h}px"
+  style:transform={offset > 0 ? `translateY(${offset}px)` : undefined}
   transition:zoom={{ from: sheet.from }}
 >
   <!-- svelte-ignore a11y_no_static_element_interactions -->
@@ -72,10 +83,6 @@
   }
   .sheet {
     position: fixed;
-    top: 30px;
-    left: 6px;
-    right: 6px;
-    bottom: 6px;
     display: flex;
     flex-direction: column;
     background: #fff;
@@ -87,7 +94,6 @@
     transition: none;
   }
   .sheet.lowered {
-    transform: translateY(85%);
     /* Ziele darunter (Raster, Papierkorb) bleiben erreichbar; das Ziehen läuft über window-Listener weiter. */
     pointer-events: none;
   }

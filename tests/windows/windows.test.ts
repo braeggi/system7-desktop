@@ -5,6 +5,8 @@ const vp = { w: 1024, h: 768 }
 const size = { w: 420, h: 320 }
 const doc = (id: string) => ({ kind: 'item' as const, id })
 
+const SHEET = { w: 360, h: 240 }
+
 describe('WindowManager am Computer', () => {
   it('öffnet denselben Inhalt nur einmal und holt ihn nach vorne', () => {
     const wm = new WindowManager()
@@ -138,8 +140,8 @@ describe('clampWindow', () => {
 describe('WindowManager auf dem Handy', () => {
   it('legt ein Dokument über den offenen Ordner und kehrt beim Schließen zurück', () => {
     const wm = new WindowManager()
-    wm.openMobile(doc('Projekte'), false)
-    wm.openMobile(doc('Projekte/App.md'), true)
+    wm.openMobile(doc('Projekte'), false, SHEET)
+    wm.openMobile(doc('Projekte/App.md'), true, SHEET)
     expect(wm.stack).toHaveLength(2)
     wm.closeMobile()
     expect(wm.stack.map(contentKey)).toEqual(['item:Projekte'])
@@ -147,22 +149,22 @@ describe('WindowManager auf dem Handy', () => {
 
   it('ersetzt ein offenes Dokument', () => {
     const wm = new WindowManager()
-    wm.openMobile(doc('a'), true)
-    wm.openMobile(doc('b'), true)
+    wm.openMobile(doc('a'), true, SHEET)
+    wm.openMobile(doc('b'), true, SHEET)
     expect(wm.stack.map(contentKey)).toEqual(['item:b'])
   })
 
   it('legt ein Dokument auch über den Papierkorb', () => {
     const wm = new WindowManager()
-    wm.openMobile({ kind: 'trash' }, false)
-    wm.openMobile(doc('a'), true)
+    wm.openMobile({ kind: 'trash' }, false, SHEET)
+    wm.openMobile(doc('a'), true, SHEET)
     expect(wm.stack.map(contentKey)).toEqual(['trash', 'item:a'])
   })
 
   it('entfernt weggeworfene Elemente aus dem Stapel', () => {
     const wm = new WindowManager()
-    wm.openMobile(doc('Projekte'), false)
-    wm.openMobile(doc('Projekte/App.md'), true)
+    wm.openMobile(doc('Projekte'), false, SHEET)
+    wm.openMobile(doc('Projekte/App.md'), true, SHEET)
     wm.closeForItems(['Projekte/App.md'])
     expect(wm.stack.map(contentKey)).toEqual(['item:Projekte'])
   })
